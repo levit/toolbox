@@ -96,4 +96,13 @@ class ValidateTest extends TestCase
         $this->expectExceptionMessage('Parâmetro UF não pode ser vazio');
         Validate::uf(null);
     }
+
+    public function testNis(): void
+    {
+        $this->assertTrue(Validate::nis('120.56410.04-7') === Validate::nis('12056410047'));
+        $this->assertTrue(Validate::nis('12345678900'));
+        $this->assertFalse(Validate::nis('12345678901'));
+        $this->assertFalse(Validate::nis('11111111111'));
+        $this->assertFalse(Validate::nis(null));
+    }
 }

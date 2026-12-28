@@ -88,6 +88,31 @@ class Validate
     }
 
     /**
+     * Valida o dígito verificador do NIS (PIS/PASEP/NIT) pelo módulo 11.
+     *
+     * Ignora caracteres não numéricos e rejeita sequências repetidas.
+     */
+    public static function nis(?string $nis): bool
+    {
+        $digits = preg_replace('/\D/', '', (string) $nis);
+
+        if (strlen($digits) !== 11 || preg_match('/^(\d)\1{10}$/', $digits)) {
+            return false;
+        }
+
+        $pesos = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+        $soma = 0;
+
+        for ($i = 0; $i < 10; $i++) {
+            $soma += (int) $digits[$i] * $pesos[$i];
+        }
+
+        $resto = $soma % 11;
+
+        return (int) $digits[10] === ($resto < 2 ? 0 : 11 - $resto);
+    }
+
+    /**
      * Valida e normaliza a sigla de uma Unidade Federativa (UF) brasileira.
      *
      * @param  string|null  $uf  Sigla da UF informada (ex: 'SP', 'rj', ' MG ').

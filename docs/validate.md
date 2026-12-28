@@ -17,6 +17,7 @@ use Softtan\Toolbox\Helpers\Validate;
 | :--- | :--- | :--- |
 | [`Validate::cpf(?string $cpf)`](#validatecpf) | `bool` | Valida algoritmo e dígitos verificadores de CPF brasileiro. |
 | [`Validate::cnpj(?string $cnpj)`](#validatecnpj) | `bool` | Valida algoritmo e dígitos verificadores de CNPJ brasileiro. |
+| `Validate::nis(?string $nis)` | `bool` | Valida o dígito verificador do NIS (PIS/PASEP/NIT). |
 | [`Validate::uf(?string $uf)`](#validateuf) | `string` | Valida e normaliza a sigla de uma Unidade Federativa (UF). |
 
 ---
