@@ -16,8 +16,9 @@ use Softtan\Toolbox\Helpers\Format;
 | Método | Retorno | Descrição |
 | :--- | :--- | :--- |
 | [`Format::cnpj(?string $cnpj)`](#formatcnpj) | `?string` | Aplica máscara em CNPJ (`00.000.000/0000-00`). |
+| `Format::cpf(?string $cpf)` | `?string` | Aplica máscara em CPF (`000.000.000-00`). |
 | [`Format::telefone(?string $telefone)`](#formattelefone) | `?string` | Aplica máscara em telefone fixo (10 dígitos) ou celular (11 dígitos). |
-| [`Format::bytes(int $bytes, int $precision = 2)`](#formatbytes) | `string` | Converte bytes para formato legível (`B`, `KB`, `MB`, `GB`, `TB`). |
+| [`Format::bytes(int $bytes, int $precision = 2, string $separadorDecimal = '.')`](#formatbytes) | `string` | Converte bytes para formato legível (`B`, `KB`, `MB`, `GB`, `TB`). |
 | [`Format::moeda(mixed $valor, bool $simbolo = true)`](#formatmoeda) | `?string` | Formata valores numéricos para Real brasileiro (`R$ 1.500,50`). |
 | [`Format::converterMoedaBd(?string $valor)`](#formatconvertermoedabd) | `?float` | Converte string de moeda (`R$ 1.500,50`) para `float` SQL (`1500.50`). |
 | [`Format::cep(string $cep)`](#formatcep) | `string` | Formata string numérica como CEP (`00000-000`). |

@@ -43,6 +43,27 @@ class Format
     }
 
     /**
+     * Aplica a máscara padrão de CPF (000.000.000-00).
+     *
+     * @param  string|null  $cpf  Sequência numérica do CPF, com ou sem pontuação.
+     * @return string|null CPF formatado; sem 11 dígitos, apenas os dígitos; null se vazio.
+     */
+    public static function cpf(?string $cpf): ?string
+    {
+        if (empty($cpf)) {
+            return null;
+        }
+
+        $cpf = preg_replace('/\D/', '', $cpf);
+
+        if (strlen($cpf) !== 11) {
+            return $cpf;
+        }
+
+        return sprintf('%s.%s.%s-%s', substr($cpf, 0, 3), substr($cpf, 3, 3), substr($cpf, 6, 3), substr($cpf, 9, 2));
+    }
+
+    /**
      * Aplica máscara de telefone fixo (10 dígitos: (00) 0000-0000) ou celular (11 dígitos: (00) 00000-0000).
      *
      * @param  string|null  $telefone  Sequência numérica do telefone.
@@ -81,9 +102,10 @@ class Format
      *
      * @param  int  $bytes  Quantidade inteira de bytes.
      * @param  int  $precision  Quantidade de casas decimais no arredondamento.
+     * @param  string  $separadorDecimal  Separador decimal (use ',' para o padrão brasileiro).
      * @return string Tamanho formatado com a unidade correspondente.
      */
-    public static function bytes(int $bytes, int $precision = 2): string
+    public static function bytes(int $bytes, int $precision = 2, string $separadorDecimal = '.'): string
     {
         $unidades = ['B', 'KB', 'MB', 'GB', 'TB'];
         $bytes = max($bytes, 0);
@@ -91,7 +113,7 @@ class Format
         $pow = min((int) $pow, count($unidades) - 1);
         $bytes /= (1 << (10 * $pow));
 
-        return round($bytes, $precision).' '.$unidades[$pow];
+        return str_replace('.', $separadorDecimal, (string) round($bytes, $precision)).' '.$unidades[$pow];
     }
 
     /**

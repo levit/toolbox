@@ -41,6 +41,16 @@ class FormatTest extends TestCase
         $this->assertSame('123456', Format::telefone('123456'));
     }
 
+    public function testCpf(): void
+    {
+        $this->assertSame('529.982.247-25', Format::cpf('52998224725'));
+        $this->assertSame('529.982.247-25', Format::cpf('529.982.247-25'));
+        $this->assertSame('123', Format::cpf('123'));
+        $this->assertNull(Format::cpf(null));
+        $this->assertNull(Format::cpf(''));
+        $this->assertSame('1,5 KB', Format::bytes(1536, 1, ','));
+    }
+
     public function testBytes(): void
     {
         $this->assertSame('0 B', Format::bytes(0));
